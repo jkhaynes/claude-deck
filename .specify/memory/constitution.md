@@ -1,6 +1,4 @@
 # Claude Deck Constitution
-<!-- Starter constitution from the project template. Run /speckit-constitution to tailor it to this project; it will fill the bracketed placeholders and bump the version. -->
-<!-- Starter 0.2.0: every change passes scripts/check and every review finding is fixed or answered in the PR. Principle III: each feature in its own worktree under .worktrees/, guide in docs/worktrees.md. -->
 
 ## Core Principles
 
@@ -19,20 +17,50 @@ Build the smallest thing that satisfies the spec. No speculative abstractions, n
 ### V. Decisions Are Recorded
 Architectural decisions (libraries, data stores, patterns, notable trade-offs) are captured as ADRs in `docs/adr/`. `docs/architecture.md` reflects the current system, and `docs/state.md` is updated at the end of each working session.
 
+### VI. Fail Open to Claude (NON-NEGOTIABLE)
+The plugin MUST NOT auto-allow or auto-deny a permission request. Only a key press by the owner
+produces a decision. Any failure, timeout, ambiguity or plugin shutdown MUST return no decision, so
+Claude shows its own prompt. Rationale: nothing breaks, and nothing is approved behind the owner's
+back, when the plugin is down or confused.
+
+### VII. Local Only
+The hook server MUST bind to `127.0.0.1` only and MUST reject requests without the per-install
+token. No session data, command text or telemetry leaves the machine. The token lives in the
+plugin's global settings and is never committed. Rationale: hook payloads contain commands and
+paths; remote use is a PRD non-goal.
+
+### VIII. Leave the Owner's Claude Settings Alone
+The plugin MUST only add or remove hook entries it owns (identified by its hook URL or command) in
+`~/.claude/settings.json`; every other byte stays as it was. The file MUST be backed up before the
+plugin's first write. Rationale: the owner's settings hold their own hooks and permissions, and a
+broken settings file breaks every Claude session.
+
+### IX. Free Only
+No paid services, APIs, tooling, hosting or CI. Allowed: the Elgato SDK and CLI, Node.js, npm
+packages with free licenses, and GitHub Actions on the public repo. Rationale: the project exists
+because the owner won't pay for the commercial alternative.
+
+### X. Testable Core
+Session state, the request queue and hook-settings merging live in `src/core/` as plain TypeScript
+with no Stream Deck SDK, HTTP or filesystem-bound imports, and are covered by unit tests.
+`src/actions/` and `src/server/` stay thin adapters over the core. Rationale: the core can be tested
+without the Stream Deck app or a live Claude session.
+
 ## Technical Constraints
 
-- Stack: [LANGUAGE / FRAMEWORK / DATABASE / FRONTEND]
+- Stack: TypeScript on Elgato's `@elgato/streamdeck` SDK (Node, npm, Rollup via `@elgato/cli`), Vitest; fed by Claude Code `http` hooks (and a command hook for `SessionStart`). See ADR 0002.
 - Secrets never live in source control.
-- [Other constraints: hosting, performance targets, supported platforms, budget]
+- Target: Windows 11, Stream Deck app 7.x, Stream Deck Neo, Claude Code installed natively (not WSL). Code should not block macOS but v1 is not tested there.
+- Distribution: a free `.streamDeckPlugin` installer; no store listing or hosted backend.
 
 ## Development Workflow
 
-- One feature per worktree and branch; the main checkout stays on the default branch (`main` or `master`), which stays releasable.
+- One feature per worktree and branch; the main checkout stays on the default branch (`master`), which stays releasable.
 - Every change passes `scripts/check`, and every review finding is fixed or answered in the PR.
-- Commit messages: [e.g. Conventional Commits]
+- Commit messages: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
 
 ## Governance
 
 This constitution supersedes other practice docs when they conflict. Amendments are made through `/speckit-constitution`, with the version bumped (MAJOR for removed or redefined principles, MINOR for added ones, PATCH for wording) and a short note of what changed.
 
-**Version**: 0.2.0 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-11-17
+**Version**: 0.3.0 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-11-17

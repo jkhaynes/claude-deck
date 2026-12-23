@@ -54,7 +54,6 @@ This project follows the shared workflow in `~/source/repos/home/docs/workflow.m
 
 Particular to this project:
 
-- The constitution's process rules that name Spec Kit or Superpowers are retired; the shared workflow replaces them. Its engineering rules still apply.
 - The merge-gate hook (`.claude/hooks/merge-gate.py`) blocks merging on red, pushing to `master`, and local merges of a branch whose PR checks aren't green.
 
 Before ending a session:

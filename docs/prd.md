@@ -1,6 +1,6 @@
 # Claude Deck Product Requirements
 
-<!-- Product-level PRD: the whole thing, not one feature. Individual features get their own spec via /speckit-specify in specs/. Keep this to what stays true across features. -->
+<!-- Product-level PRD: the whole thing, not one feature. Individual features get their own spec via /to-spec in specs/. Keep this to what stays true across features. -->
 
 **Status:** Draft | **Last updated:** 2026-11-17
 
@@ -31,7 +31,7 @@ When several Claude Code sessions run at once, the owner has to keep switching w
 - No changes to the owner's global permission rules; "Always allow" (if built) is scoped to the current session.
 
 ## Core Capabilities
-<!-- High level. Each one usually becomes one or more Spec Kit features. Release (v1 / v2 / later) keeps future ideas in the list without building them yet. -->
+<!-- High level. Each one usually becomes one or more features. Release (v1 / v2 / later) keeps future ideas in the list without building them yet. -->
 | # | Capability | Release | Priority | Spec |
 |---|------------|---------|----------|------|
 | 1 | Approve or deny a pending permission request from the deck (Allow / Deny keys; a request key shows the session, tool and start of the command, oldest request first) | v1 | Must | not started |

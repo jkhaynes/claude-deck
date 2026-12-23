@@ -2,7 +2,7 @@
 .claude/settings.local.json
 CLAUDE.local.md
 
-# Feature worktrees (docs/worktrees.md) and Claude Code's own worktrees
+# Feature worktrees and Claude Code's own worktrees
 .worktrees/
 .claude/worktrees/
 
